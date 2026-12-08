@@ -176,8 +176,8 @@ One-time setup on PyPI (project → Publishing → Add a publisher):
 Then publish by pushing a tag that matches `pyproject.toml`:
 
 ```bash
-git tag v0.1.4
-git push origin v0.1.4
+git tag v0.1.5
+git push origin v0.1.5
 ```
 
 The workflow refuses to publish if the tag and the package version disagree.

@@ -13,28 +13,39 @@ _ENGINE = None
 def _engine():
     global _ENGINE
     if _ENGINE is None:
-        from rapidocr_onnxruntime import RapidOCR
+        from rapidocr import RapidOCR
 
-        _ENGINE = RapidOCR()
+        # The previous onnxruntime engine was quiet; keep CLI/MCP stderr unchanged.
+        _ENGINE = RapidOCR(params={"Global.log_level": "warning"})
     return _ENGINE
 
 
 def ocr_image(path, min_score: float = 0.5) -> list:
+    # RapidOCR 3.x returns RapidOCROutput (boxes/txts/scores) instead of the
+    # old ``(rows, elapse)`` tuple; adapt it back to the public row contract.
     out = _engine()(str(path))
-    rows = out[0] if isinstance(out, tuple) else out
+    boxes = getattr(out, "boxes", None)
+    texts = getattr(out, "txts", None)
+    scores = getattr(out, "scores", None)
+    if boxes is None or texts is None or scores is None:
+        return []
     items = []
-    for row in rows or []:
+    for box, text, score in zip(boxes, texts, scores):
         try:
-            box, text, score = row[0], row[1], float(row[2])
-        except Exception:
+            score = float(score)
+            label = str(text).strip() if text is not None else ""
+        except (TypeError, ValueError):
             continue
-        if score < min_score or not str(text).strip():
+        if score < min_score or not label:
             continue
-        xs = [p[0] for p in box]
-        ys = [p[1] for p in box]
+        try:
+            xs = [float(p[0]) for p in box]
+            ys = [float(p[1]) for p in box]
+        except (TypeError, ValueError, IndexError):
+            continue
         items.append(
             {
-                "text": str(text).strip(),
+                "text": label,
                 "score": round(score, 3),
                 "box": [round(min(xs)), round(min(ys)), round(max(xs)), round(max(ys))],
             }

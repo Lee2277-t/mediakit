@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.5 — 2026-12-08
+
+- **OCR engine upgraded:** `rapidocr-onnxruntime` 1.4.4 (PP-OCRv4) is replaced by
+  `rapidocr` 3.x (PP-OCRv6 small, ONNX Runtime CPU). Chinese text and numbers are
+  noticeably more accurate and a warm frame takes roughly half the time. The public
+  `ocr_image()` contract (`text` / `score` / `box`) is unchanged, so `mk ocr`,
+  `mk watch` and the MCP server need no changes. `vision`/`all` extras now install
+  `rapidocr>=3.10,<4` plus `onnxruntime`.
+
 ## 0.1.4 — 2026-11-22
 
 - Add `.github/workflows/publish.yml`: releases are published to PyPI from CI

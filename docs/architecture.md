@@ -40,7 +40,7 @@ agent can reason about.
 | `shots.py` | scene detection, contact sheet, OTIO export | `scenedetect`, `opencv-python`, `opentimelineio` |
 | `shotcard.py` | per-shot pixel statistics and optical flow | `opencv-python` |
 | `subs.py` | transcription, line breaking, ASS/SRT, karaoke, QA | `faster-whisper`, `pysubs2`, `opencc` |
-| `ocr.py` | frame sampling + RapidOCR + segment merge | `rapidocr-onnxruntime` |
+| `ocr.py` | frame sampling + RapidOCR 3.x (PP-OCRv6) + segment merge | `rapidocr`, `onnxruntime` |
 | `index.py` | CLIP frame embeddings and text search | `open-clip-torch` |
 | `vlm.py` | local Ollama vision calls for shot descriptions | — (HTTP) |
 | `music.py` | tempo/beats/key/sections/chords/melody | `librosa`, `scipy` |

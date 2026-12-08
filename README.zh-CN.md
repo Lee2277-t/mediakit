@@ -165,8 +165,8 @@ tests/           纯逻辑单元测试
 之后打 tag 即发版（tag 必须和 `pyproject.toml` 的版本一致）：
 
 ```bash
-git tag v0.1.4
-git push origin v0.1.4
+git tag v0.1.5
+git push origin v0.1.5
 ```
 
 tag 和版本对不上时 workflow 会直接失败，不会误发。
