@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lee2277-t/mediakit",
+  "description": "Agent-friendly CLI and stdio MCP server for watching videos, analyzing music, subtitling, dubbing, and beat-synced editing.",
+  "version": "0.1.5",
+  "repository": {
+    "url": "https://github.com/Lee2277-t/mediakit",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mediakit-cli",
+      "version": "0.1.5",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

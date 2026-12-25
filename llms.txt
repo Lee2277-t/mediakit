@@ -1,0 +1,9 @@
+# mediakit
+
+> Agent-friendly Python CLI (`mk`) and **stdio MCP server** (`mediakit-mcp`) for watching videos, analyzing music/tempo/lyrics, subtitling, dubbing, and beat-synced editing.
+
+## Entrypoints
+
+- **MCP Server**: `mediakit-mcp` (install with `pip install "mediakit-cli[mcp]"`)
+- **CLI**: `mk --help`
+- **Tests**: `pytest`
